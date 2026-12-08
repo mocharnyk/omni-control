@@ -1,0 +1,25 @@
+__pycache__/
+.cache/
+.claude/
+.DS_Store
+.env
+.pytest_cache/
+.ralphex/
+.ruff_cache/
+.venv/
+*.har
+*.pyc
+*.txt
+3rd/
+configs/
+logs/
+/gateway/
+/tools/
+# Omni dashboard
+/data/
+/runtime/
+/dashboard/web/node_modules/
+/dashboard/web/dist/
+/deploy/.env
+/deploy/backups/
+/dashboard/web/*.tsbuildinfo

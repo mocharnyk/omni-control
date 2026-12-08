@@ -1,0 +1,17 @@
+.git
+.venv
+.cache
+.claude
+.pytest_cache
+.ruff_cache
+**/__pycache__
+configs/
+logs/
+data/
+runtime/
+deploy/.env
+deploy/backups/
+dashboard/web/node_modules
+dashboard/web/dist
+*.har
+*.txt

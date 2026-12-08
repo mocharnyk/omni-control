@@ -1,0 +1,12 @@
+# Replace example.com with your hostname before loading this into Caddy.
+example.com {
+    encode gzip
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        -Server
+    }
+    reverse_proxy 127.0.0.1:8000 {
+        # Server-Sent Events (live updates): do not buffer
+        flush_interval -1
+    }
+}

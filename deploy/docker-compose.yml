@@ -1,0 +1,70 @@
+# Omni dashboard on a Linux VPS.
+#   cd deploy && cp .env.example .env && chmod 600 .env   # fill in values
+#   docker compose up -d --build
+# After `up`, every worker is STOPPED. Live trading starts only from the dashboard (START + confirm).
+
+name: omni
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      target: app
+    image: omni-dashboard:latest
+    env_file: .env
+    environment:
+      DASH_FORWARDED_ALLOW_IPS: "*"   # app port is not published; only Caddy can reach it
+      DASH_STOP_TIMEOUT: "300"
+    init: true                        # tini as PID 1; workers run in their own sessions
+    stop_signal: SIGTERM              # uvicorn → lifespan shutdown → SIGINT to every worker
+    stop_grace_period: 360s           # > DASH_STOP_TIMEOUT so the engine can close positions
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - app-data:/app/data                            # SQLite (encrypted secrets), worker logs
+      - app-runtime:/app/runtime                      # generated worker configs (0600), pids
+      - engine-cache:/app/.cache                      # engine session cookies (vr-token, cf_clearance)
+      - engine-support:/home/app/.local/share/delta-farmer  # engine supporter ledger
+    networks: [internal]
+    expose: ["8000"]
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "5" }
+    ulimits:
+      nofile: { soft: 65536, hard: 65536 }
+
+  caddy:
+    image: caddy:2
+    depends_on: [app]
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in deploy/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [internal]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  app-data:
+  app-runtime:
+  engine-cache:
+  engine-support:
+  caddy-data:
+  caddy-config:
+
+networks:
+  internal:

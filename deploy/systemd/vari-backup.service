@@ -1,0 +1,7 @@
+[Unit]
+Description=Omni dashboard database backup
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh %h/omni-delta-farmer/deploy/systemd/backup.sh 14
+UMask=0077

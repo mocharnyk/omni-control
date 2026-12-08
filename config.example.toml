@@ -1,0 +1,35 @@
+# Use config calculator to estimate volume: https://deluxe-bienenstitch-a67274.netlify.app/
+leverage = 10             # Use the lowest max across symbols (e.g. BTC=50x, ETH=25x → ≤25)
+symbols = ["BTC", "ETH"]  # Available symbols: check on the exchange
+# symbols_per_trade = 2   # Trade multiple symbols in parallel (see README)
+
+use_limit = true
+# market_hours = "auto"  # auto=open window, strict=open+close windows, off=disabled
+# limit_wait_retries = 99  # Extra limit_wait windows on stable BBO; 0 = disabled
+first_as_prime = true  # true = first account is always prime; false = random each cycle
+
+# trade_size_pct = 0.5                          # Size as fraction of balance
+trade_size_usd = { min = 140, max = 160 }       # Total size in USD at the leverage above (split 50% prime / 50% hedge)
+trade_duration  = { min = "15m", max = "20m" }  # How long to hold positions
+trade_cooldown  = { min = "3m",  max = "6m"  }  # Pause between trades
+
+# Exchange balance management (Omni and Lighter)
+# balance_target = 310
+# balance_target_jitter_pct = 2  # Random target within ±2%; set to 0 to disable
+# deposit_min_amount = 10
+# balance_transfer_delay = { min = "2m", max = "4m" }
+
+[[accounts]]
+name = "acc1"
+privkey = "your-private-key-here"  # Run `config encrypt` after filling in keys!
+# proxy = "http://user:pass@host:port"
+# cex_addr = "0x0000000000000000000000000000000000000000"
+
+[[accounts]]
+name = "acc2"
+privkey = "your-private-key-here"
+# enabled = false  # Exclude from trading but keep in stats
+
+# [telegram]
+# token = "bot-token"
+# chat_id = 123456789

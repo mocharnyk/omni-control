@@ -1,0 +1,18 @@
+{$DOMAIN} {
+	encode gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	reverse_proxy app:8000 {
+		# Server-Sent Events: stream immediately, never buffer
+		flush_interval -1
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

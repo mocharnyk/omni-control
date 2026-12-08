@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b0a4a"/>
+      <stop offset="0.55" stop-color="#b0196f"/>
+      <stop offset="1" stop-color="#ff8a3d"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffd1f0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#sky)"/>
+  <!-- four diamonds around the centre, like a neon sign -->
+  <g fill="url(#neon)" stroke="#ff4fd8" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M32 7 L40 19 L32 31 L24 19 Z"/>
+    <path d="M57 32 L45 40 L33 32 L45 24 Z"/>
+    <path d="M32 57 L24 45 L32 33 L40 45 Z"/>
+    <path d="M7 32 L19 24 L31 32 L19 40 Z"/>
+  </g>
+</svg>

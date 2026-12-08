@@ -1,0 +1,26 @@
+[Unit]
+Description=Omni dashboard (delta-farmer control layer)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/omni-delta-farmer
+EnvironmentFile=%h/omni-delta-farmer/.env
+ExecStart=%h/omni-delta-farmer/.venv/bin/python -m dashboard serve --host 127.0.0.1 --port 8000
+# Stop: SIGTERM only to the backend; it sends one SIGINT to every worker and waits (engine closes positions).
+# KillMode=process: workers are never SIGKILLed by systemd mid-trade; leftovers show up as ORPHANED.
+KillMode=process
+KillSignal=SIGTERM
+TimeoutStopSec=360
+Restart=on-failure
+RestartSec=10
+# "Update after the cycle": the dashboard stops itself (SIGTERM, uvicorn re-raises it); restart it.
+# An explicit systemctl stop/restart is never auto-restarted.
+RestartForceExitStatus=SIGTERM 75
+UMask=0077
+NoNewPrivileges=yes
+# IPv4 only: the shared Cloudflare solver (delta-gateway) rejects IPv6 clients ("Invalid Fly-Client-IP").
+RestrictAddressFamilies=AF_UNIX AF_INET AF_NETLINK
+
+[Install]
+WantedBy=default.target
